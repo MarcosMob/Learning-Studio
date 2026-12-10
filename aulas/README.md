@@ -1,6 +1,6 @@
 # Catálogo de Aulas Interativas
 
-Todas as aulas geradas pela skill **`aula-interativa`** ficam organizadas em `aulas/<materia>/<slug-topico>/`, contendo `brief.md`, `roteiro.md` e o HTML final autossuficiente em `out/lesson.html`.
+Todas as aulas geradas pela skill **`aula-interativa`** ficam organizadas em `aulas/<materia>/<slug-topico>/`, contendo `brief.md`, `roteiro.md`, o HTML final autossuficiente em `out/lesson.html` e, opcionalmente, os pacotes de áudio em `notebooklm/` e `podcast/` gerados pela skill **`podcast-generator`**.
 
 ## Índice
 

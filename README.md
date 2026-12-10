@@ -24,6 +24,10 @@ npx playwright install chromium
 
 # 3. Valide o ambiente
 npm run check:aula-env
+
+# 4. (Opcional) Instale edge-tts para gerar podcasts em .mp3 direto pelo terminal
+python3 -m venv .venv
+.venv/bin/pip install edge-tts
 ```
 
 *(Opcional)* Crie uma pasta local `conteudo/` (já listada no `.gitignore`) para colocar seus próprios PDFs, apostilas ou livros de referência que o agente poderá consultar localmente sem subir arquivos grandes ao Git.
@@ -39,13 +43,14 @@ Learning-Studio/
 ├── package.json                # Playwright + Sharp para auditoria da aula-interativa
 ├── scripts/
 │   └── sync-upstream-skills.sh # Sincroniza socratic-tutor e aula-interativa
-├── .agents/skills/             # Fonte única de verdade das 6 skills
+├── .agents/skills/             # Fonte única de verdade das 7 skills
 │   ├── socratic-tutor/         # [Upstream] janestreet/agent_skills
 │   ├── aula-interativa/        # [Upstream] gabrielgreco1/skills
 │   ├── research-assistant/     # Pesquisa estruturada com fontes primárias
 │   ├── study-planner/          # Planejamento de trilhas e revisões espaçadas
 │   ├── flashcard-generator/    # Flashcards em Markdown + exportação Anki (.tsv)
-│   └── practical-lab/          # Laboratórios práticos reproduzíveis
+│   ├── practical-lab/          # Laboratórios práticos reproduzíveis
+│   └── podcast-generator/      # Podcasts em .mp3 (edge-tts) e pacotes para NotebookLM
 ├── .claude/skills -> ../.agents/skills
 ├── materias/                   # Roadmaps e notas por matéria (crie as suas aqui)
 ├── aulas/                      # Aulas interativas HTML geradas
@@ -71,7 +76,17 @@ Learning-Studio/
 > *"Quero dominar `<tópico>` — comece pelo diagnóstico do `socratic-tutor`."*  
 O agente mapeia seus níveis `0–5` e gera micro-aulas com `aula-interativa` apenas nos subconceitos em que você travar.
 
-### 4. Retomar nos dias seguintes
+### 4. Gerar podcast em áudio (`podcast-generator` — MP3 direto ou NotebookLM)
+A skill **`podcast-generator`** suporta dois fluxos complementares salvos dentro da pasta da aula (`aulas/<materia>/<topico>/`):
+
+- **Modo 1 — Áudio `.mp3` automatizado no terminal (`podcast/`):**
+  > *"Use o `podcast-generator` para criar um podcast em MP3 sobre `<tópico>` em diálogo entre dois apresentadores."*  
+  Gera `roteiro-podcast.json`, sintetiza o diálogo em vozes neurais PT-BR com `edge-tts` em `podcast/<topico>.mp3` e salva a transcrição em Markdown (`podcast/<topico>.md`).
+- **Modo 2 — Pacote pronto para o Google NotebookLM (`notebooklm/`):**
+  > *"Use o `podcast-generator` para montar o pacote de fontes e prompts do NotebookLM para `<tópico>`."*  
+  Organiza notas, roteiro e apostila PDF (opcional) em `notebooklm/` junto com `PROMPT-NOTEBOOKLM.md` (prompts prontos de *Deep Dive*, *Debate/Caça-mitos* e chat guiado para colar no *Audio Overview*).
+
+### 5. Retomar nos dias seguintes
 > *"O que devo estudar hoje?"*  
 O `study-planner` consulta `progresso/dashboard.md` e prioriza revisões espaçadas vencidas, lacunas abertas, labs pendentes e novos tópicos.
 
@@ -89,6 +104,11 @@ npm run check:aula-env
 # Rodar testes internos do player e das ferramentas da aula-interativa
 npm run test:aula-player
 npm run test:aula-tools
+
+# Sintetizar um podcast .mp3 manualmente a partir de um roteiro JSON
+.venv/bin/python .agents/skills/podcast-generator/scripts/generate_podcast.py \
+  aulas/<materia>/<topico>/podcast/roteiro-podcast.json \
+  --out aulas/<materia>/<topico>/podcast/<topico>.mp3
 ```
 
 ---

@@ -1,6 +1,6 @@
 # Learning Studio — Guia de Orquestração de Agentes
 
-Este repositório é um estúdio pessoal de estudos assistido por IA, adaptável a **qualquer matéria ou trilha de aprendizagem**. Ele integra duas skills upstream de referência — **`socratic-tutor`** (`janestreet/agent_skills`) e **`aula-interativa`** (`gabrielgreco1/skills`) — com quatro skills complementares para formar um ciclo completo de aprendizagem ativa.
+Este repositório é um estúdio pessoal de estudos assistido por IA, adaptável a **qualquer matéria ou trilha de aprendizagem**. Ele integra duas skills upstream de referência — **`socratic-tutor`** (`janestreet/agent_skills`) e **`aula-interativa`** (`gabrielgreco1/skills`) — com cinco skills complementares para formar um ciclo completo de aprendizagem ativa.
 
 ## 1. Idioma e Estilo
 - Comunique-se em **Português-BR** por padrão, salvo quando o usuário pedir outro idioma.
@@ -17,6 +17,7 @@ Este repositório é um estúdio pessoal de estudos assistido por IA, adaptável
 | "O que devo estudar hoje?", "monte/atualize meu roadmap", "minhas revisões" | `study-planner` | Conforme prioridade (revisão → lacuna → lab → novo tópico) |
 | "Gere flashcards de X", "crie deck para Anki" | `flashcard-generator` | Revisão espaçada periódica |
 | "Crie um exercício/lab prático de X", "projeto hands-on" | `practical-lab` | `socratic-tutor` (defesa de decisões e edge cases) |
+| "Gere um podcast de X", "monte pacote para o NotebookLM" | `podcast-generator` | `socratic-tutor` (revisão ativa após ouvir) |
 
 ### Dois ciclos oficiais de integração (`aula-interativa` ↔ `socratic-tutor`)
 - **Ciclo A — Visual → Socrático → Prático (temas novos):**
@@ -53,7 +54,7 @@ Nunca edite manualmente arquivos dentro de `.agents/skills/socratic-tutor/` ou `
 - Organização dos artefatos:
   - `conteudo/` → pasta opcional e local para PDFs, livros e materiais de referência (ignorada no Git; consultar diretamente quando relevante ao tópico).
   - `materias/<materia>/` → roadmaps, notas de pesquisa e fontes primárias.
-  - `aulas/<materia>/<topico>/` → briefs, roteiros e aulas HTML interativas.
+  - `aulas/<materia>/<topico>/` → briefs, roteiros, aulas HTML interativas, pacotes `notebooklm/` e `podcast/`.
   - `exercicios/flashcards/<materia>/` → baralhos `.md` e `.tsv` (Anki).
   - `exercicios/labs/<materia>/` → laboratórios práticos focados (30–90 min).
   - `projetos/<materia>/` → projetos integradores de maior escopo.

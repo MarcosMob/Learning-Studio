@@ -9,6 +9,8 @@ test-results/
 **/.review-frames/
 **/contact-sheet*.png
 **/_tmp_capture/
+aulas/**/qa/
+**/out/p3.html
 
 # Python / ML Labs
 __pycache__/
@@ -30,5 +32,7 @@ Thumbs.db
 .env
 .env.local
 
-# Biblioteca local de PDFs/livros (mantida apenas localmente)
+# Biblioteca local de PDFs/livros e áudios gerados localmente
 conteudo/
+**/notebooklm/*livro*.pdf
+**/podcast/*.mp3

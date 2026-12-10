@@ -1,0 +1,28 @@
+{
+  "title": "Episódio · <Título do Tópico>",
+  "topic": "<slug-do-topico>",
+  "language": "pt-BR",
+  "voices": {
+    "A": { "name": "Host A", "voice": "pt-BR-AntonioNeural", "rate": "+4%", "pitch": "+0Hz" },
+    "B": { "name": "Host B", "voice": "pt-BR-FranciscaNeural", "rate": "+4%", "pitch": "+0Hz" }
+  },
+  "pause_ms": 340,
+  "turns": [
+    {
+      "speaker": "B",
+      "text": "Abertura com uma situação concreta do dia a dia que desperte curiosidade sobre o tema."
+    },
+    {
+      "speaker": "A",
+      "text": "Resposta introduzindo o caso único e o primeiro conceito central sem jargão prematuro."
+    },
+    {
+      "speaker": "B",
+      "text": "Pergunta prática ou objeção comum de quem está aprendendo o assunto pela primeira vez."
+    },
+    {
+      "speaker": "A",
+      "text": "Explicação causal conectando teoria, exemplo concreto e fechamento com perguntas relâmpago."
+    }
+  ]
+}
