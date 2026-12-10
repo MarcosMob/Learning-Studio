@@ -1,0 +1,17 @@
+{
+  "name": "ai-learning-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal AI-powered learning studio integrating socratic-tutor, aula-interativa, and complementary study skills.",
+  "scripts": {
+    "sync:skills": "./scripts/sync-upstream-skills.sh",
+    "check:aula-env": "node .agents/skills/aula-interativa/scripts/check_env.mjs",
+    "check:aula-env:chrome": "node .agents/skills/aula-interativa/scripts/check_env.mjs --channel chrome",
+    "test:aula-player": "node .agents/skills/aula-interativa/scripts/test_player.mjs",
+    "test:aula-tools": "node .agents/skills/aula-interativa/scripts/test_tools.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.52.0",
+    "sharp": "^0.34.2"
+  }
+}

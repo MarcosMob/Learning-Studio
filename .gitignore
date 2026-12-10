@@ -1,0 +1,34 @@
+# Node / Playwright
+node_modules/
+npm-debug.log*
+playwright-report/
+test-results/
+.playwright-mcp/
+
+# Artefatos temporários de revisão visual (aula-interativa)
+**/.review-frames/
+**/contact-sheet*.png
+**/_tmp_capture/
+
+# Python / ML Labs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+*.egg-info/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Env / Secrets
+.env
+.env.local
+
+# Biblioteca local de PDFs/livros (mantida apenas localmente)
+conteudo/

@@ -1,0 +1,100 @@
+# Learning Studio
+
+Template de estúdio pessoal de estudos assistido por IA, adaptável a **qualquer área do conhecimento** (programação, ciência de dados, matemática, idiomas, sistemas distribuídos, finanças, etc.).
+
+O repositório integra duas skills open-source de referência em um fluxo pedagógico completo:
+
+- **[`socratic-tutor`](https://github.com/janestreet/agent_skills)** (Jane Street) — tutoria socrática rigorosa com diagnóstico inicial, mapa de habilidades (`0–5`), uma pergunta por vez, revisão espaçada e avaliação final.
+- **[`aula-interativa`](https://github.com/gabrielgreco1/skills/tree/main/aula-interativa)** (Gabriel Greco) — produção de aulas interativas em HTML autossuficiente com simulações, diagramas animados, gaveta de fontes e auditoria visual automatizada via Playwright.
+
+Compatível nativamente com **Antigravity** (`.agents/skills/` + `AGENTS.md`) e **Claude Code** (via symlinks `.claude/skills` + `CLAUDE.md`).
+
+---
+
+## Como Começar
+
+```bash
+# 1. Clone o repositório
+git clone https://github.com/MarcosMob/Learning-Studio.git
+cd Learning-Studio
+
+# 2. Instale as dependências de auditoria visual da aula-interativa (Playwright + Sharp)
+npm install
+npx playwright install chromium
+
+# 3. Valide o ambiente
+npm run check:aula-env
+```
+
+*(Opcional)* Crie uma pasta local `conteudo/` (já listada no `.gitignore`) para colocar seus próprios PDFs, apostilas ou livros de referência que o agente poderá consultar localmente sem subir arquivos grandes ao Git.
+
+---
+
+## Estrutura do Projeto
+
+```text
+Learning-Studio/
+├── AGENTS.md                   # Regras de orquestração e integração entre skills
+├── CLAUDE.md -> AGENTS.md      # Compatibilidade com Claude Code
+├── package.json                # Playwright + Sharp para auditoria da aula-interativa
+├── scripts/
+│   └── sync-upstream-skills.sh # Sincroniza socratic-tutor e aula-interativa
+├── .agents/skills/             # Fonte única de verdade das 6 skills
+│   ├── socratic-tutor/         # [Upstream] janestreet/agent_skills
+│   ├── aula-interativa/        # [Upstream] gabrielgreco1/skills
+│   ├── research-assistant/     # Pesquisa estruturada com fontes primárias
+│   ├── study-planner/          # Planejamento de trilhas e revisões espaçadas
+│   ├── flashcard-generator/    # Flashcards em Markdown + exportação Anki (.tsv)
+│   └── practical-lab/          # Laboratórios práticos reproduzíveis
+├── .claude/skills -> ../.agents/skills
+├── materias/                   # Roadmaps e notas por matéria (crie as suas aqui)
+├── aulas/                      # Aulas interativas HTML geradas
+├── exercicios/                 # Flashcards (Markdown/Anki) e labs focados
+├── projetos/                   # Projetos práticos integradores
+└── progresso/                  # Dashboard e Skill Maps persistidos (0–5)
+```
+
+---
+
+## Como Usar no Dia a Dia
+
+### 1. Criar sua primeira trilha de estudos
+> *"Use o `study-planner` para criar uma matéria `estruturas-de-dados` com roadmap inicial e tracker em `progresso/`."*
+
+### 2. Aprender um tema novo (Ciclo A — Visual → Socrático → Prático)
+1. **Pesquisar:** *"Pesquise sobre `<tópico>` e estruture notas em `materias/<materia>/<topico>/`."* (`research-assistant`)
+2. **Visualizar:** *"Crie uma aula interativa sobre `<tópico>` em português, profundidade 2."* (`aula-interativa`)
+3. **Dominar ativamente:** *"Agora me ensine e me teste sobre `<tópico>` com o `socratic-tutor`."* (`socratic-tutor`)
+4. **Fixar e praticar:** *"Gere flashcards das minhas lacunas"* (`flashcard-generator`) ou *"Crie um lab prático sobre `<tópico>`"* (`practical-lab`).
+
+### 3. Diagnóstico direto (Ciclo B — para temas que você já conhece)
+> *"Quero dominar `<tópico>` — comece pelo diagnóstico do `socratic-tutor`."*  
+O agente mapeia seus níveis `0–5` e gera micro-aulas com `aula-interativa` apenas nos subconceitos em que você travar.
+
+### 4. Retomar nos dias seguintes
+> *"O que devo estudar hoje?"*  
+O `study-planner` consulta `progresso/dashboard.md` e prioriza revisões espaçadas vencidas, lacunas abertas, labs pendentes e novos tópicos.
+
+---
+
+## Comandos Úteis
+
+```bash
+# Atualizar as skills upstream (socratic-tutor e aula-interativa)
+npm run sync:skills
+
+# Verificar ambiente Playwright + Sharp para a aula-interativa
+npm run check:aula-env
+
+# Rodar testes internos do player e das ferramentas da aula-interativa
+npm run test:aula-player
+npm run test:aula-tools
+```
+
+---
+
+## Créditos e Licenças Upstream
+
+As skills importadas mantêm seus respectivos repositórios, commits e licenças registrados em [`.agents/skills/UPSTREAM.md`](./.agents/skills/UPSTREAM.md):
+- `socratic-tutor`: [janestreet/agent_skills](https://github.com/janestreet/agent_skills) (MIT License)
+- `aula-interativa`: [gabrielgreco1/skills](https://github.com/gabrielgreco1/skills)
