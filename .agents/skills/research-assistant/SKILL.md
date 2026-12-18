@@ -2,8 +2,9 @@
 name: research-assistant
 description: >-
   Use esta skill quando o usuário pedir para pesquisar, coletar referências,
-  revisar documentação oficial, papers, livros ou estruturar notas técnicas
-  sobre qualquer tópico de estudo, ou preparar insumos para uma aula-interativa.
+  revisar documentação oficial, papers, livros, vídeos/playlists do YouTube ou
+  videoaulas locais, ou estruturar notas técnicas sobre qualquer tópico de
+  estudo e preparar insumos para uma aula-interativa.
 ---
 
 # Research Assistant
@@ -13,14 +14,21 @@ Pesquisa estruturada com foco em fontes primárias e preparação de material ba
 ## Quando usar
 - Antes de criar uma `aula-interativa` sobre um tema novo ou técnico.
 - Quando o usuário pedir resumo técnico com fontes verificadas, comparativos ou glossário de pré-requisitos.
-- Para destrinchar capítulos de materiais colocados localmente em `conteudo/`.
+- Para destrinchar capítulos de materiais colocados localmente em `conteudo/` (PDFs, livros, videoaulas `.mp4`/`.mp3` ou legendas `.srt`/`.vtt`).
+- Para transformar **vídeos ou playlists do YouTube** em notas técnicas estruturadas com timestamps e fontes primárias.
 - Para preencher lacunas conceituais registradas em `progresso/<materia>.md`.
 
 ## Fluxo de execução
 
-1. **Identificar escopo e matéria**
+1. **Identificar escopo, matéria e fontes**
    - Determine a matéria (`<materia>`) e o slug em `kebab-case` do tópico (`<topico>`).
    - Verifique se já existe material em `materias/<materia>/<topico>/`, materiais locais em `conteudo/` ou histórico em `progresso/<materia>.md`.
+   - **Se o usuário enviar um vídeo ou playlist do YouTube:** execute o script de ingestão para extrair metadados e transcrições em `conteudo/youtube/<slug>/` (pasta ignorada no Git):
+     ```bash
+     .venv/bin/python scripts/ingest_youtube.py "<URL>" --lang pt,pt-BR,en
+     ```
+     Para playlists extensas, use `--range 1-5` ou `--limit 5` para processar por blocos, e cite o vídeo com URL e timestamps (`[MM:SS]`) nas notas.
+   - **Se o usuário enviar videoaulas/áudios locais em `conteudo/`:** leia diretamente o arquivo de mídia ou a legenda (`.srt`/`.vtt`/`.txt`) quando disponível.
 
 2. **Priorizar fontes primárias**
    - Priorize documentação oficial, especificações técnicas (RFCs, normas), papers originais e livros-texto de referência.

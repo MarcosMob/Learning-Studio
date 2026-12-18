@@ -2,8 +2,9 @@
 name: study-planner
 description: >-
   Use esta skill quando o usuário pedir para planejar estudos, criar novas
-  matérias, escolher o que estudar hoje, montar ou revisar roadmaps, organizar
-  revisões espaçadas ou analisar o progresso geral no estúdio.
+  matérias, transformar uma playlist do YouTube ou sumário de curso em roadmap,
+  escolher o que estudar hoje, montar ou revisar roadmaps, organizar revisões
+  espaçadas ou analisar o progresso geral no estúdio.
 ---
 
 # Study Planner
@@ -30,8 +31,15 @@ Planeja trilhas de estudo, cria novas matérias no padrão do estúdio, escolhe 
    - Nível 4 → revisar em **+7 dias**
    - Nível 5 → revisão de manutenção em **+21 dias**
 
-4. **Atualizar roadmaps e dashboard**
+4. **Atualizar roadmaps e dashboard (incluindo playlists do YouTube)**
    - Ao criar/reestruturar uma trilha, use [templates/roadmap.md](./templates/roadmap.md).
+   - **Se o usuário fornecer uma playlist do YouTube para virar trilha de estudos:**
+     1. Extraia o índice ordenado sem baixar transcrições pesadas ainda:
+        ```bash
+        .venv/bin/python scripts/ingest_youtube.py "<URL_PLAYLIST>" --metadata-only
+        ```
+     2. Leia `conteudo/youtube/<slug>/playlist-index.md` e agrupe os vídeos em módulos coerentes dentro de `materias/<materia>/roadmap.md` (registrando a URL e a duração de referência de cada aula/bloco) e crie `progresso/<materia>.md` a partir de `progresso/template-materia.md`.
+     3. Quando o usuário iniciar um tópico da playlist, acione `research-assistant` baixando apenas a transcrição do(s) vídeo(s) daquele módulo (`--range N-M`).
    - Mantenha `progresso/dashboard.md` sincronizado com o foco atual da semana e as próximas revisões.
 
 5. **Entregar plano acionável**

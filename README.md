@@ -25,12 +25,12 @@ npx playwright install chromium
 # 3. Valide o ambiente
 npm run check:aula-env
 
-# 4. (Opcional) Instale edge-tts para gerar podcasts em .mp3 direto pelo terminal
+# 4. (Recomendado) Crie o ambiente Python para podcasts (.mp3) e ingestão de vídeos/playlists do YouTube
 python3 -m venv .venv
-.venv/bin/pip install edge-tts
+.venv/bin/pip install -r requirements.txt
 ```
 
-*(Opcional)* Crie uma pasta local `conteudo/` (já listada no `.gitignore`) para colocar seus próprios PDFs, apostilas ou livros de referência que o agente poderá consultar localmente sem subir arquivos grandes ao Git.
+*(Opcional)* Crie uma pasta local `conteudo/` (já listada no `.gitignore`) para colocar seus próprios PDFs, livros, videoaulas (`.mp4`/`.mp3`/`.srt`) ou armazenar automaticamente as transcrições extraídas do YouTube (`conteudo/youtube/`) sem subir arquivos grandes ao Git.
 
 ---
 
@@ -41,8 +41,10 @@ Learning-Studio/
 ├── AGENTS.md                   # Regras de orquestração e integração entre skills
 ├── CLAUDE.md -> AGENTS.md      # Compatibilidade com Claude Code
 ├── package.json                # Playwright + Sharp para auditoria da aula-interativa
+├── requirements.txt            # Dependências Python (.venv): edge-tts, yt-dlp, youtube-transcript-api
 ├── scripts/
-│   └── sync-upstream-skills.sh # Sincroniza socratic-tutor e aula-interativa
+│   ├── sync-upstream-skills.sh # Sincroniza socratic-tutor e aula-interativa
+│   └── ingest_youtube.py       # Extrai metadados e transcrições de vídeos e playlists do YouTube
 ├── .agents/skills/             # Fonte única de verdade das 7 skills
 │   ├── socratic-tutor/         # [Upstream] janestreet/agent_skills
 │   ├── aula-interativa/        # [Upstream] gabrielgreco1/skills
@@ -76,7 +78,18 @@ Learning-Studio/
 > *"Quero dominar `<tópico>` — comece pelo diagnóstico do `socratic-tutor`."*  
 O agente mapeia seus níveis `0–5` e gera micro-aulas com `aula-interativa` apenas nos subconceitos em que você travar.
 
-### 4. Gerar podcast em áudio (`podcast-generator` — MP3 direto ou NotebookLM)
+### 4. Estudar a partir de vídeos e playlists do YouTube (ou videoaulas locais)
+Além de PDFs e livros colocados em `conteudo/`, o estúdio suporta **vídeos únicos do YouTube**, **playlists inteiras** e **videoaulas locais** (`.mp4`, `.mp3`, `.srt`, `.vtt`):
+
+- **Vídeo único → notas, aula interativa e flashcards:**
+  > *"Extraia a transcrição deste vídeo do YouTube (`<URL>`), estruture notas em `materias/<materia>/<topico>/` e gere uma aula interativa."*  
+  O agente usa `scripts/ingest_youtube.py` para baixar metadados e transcrição com timestamps em `conteudo/youtube/<slug>/` (sem baixar arquivos de vídeo pesados) e conduz o ciclo completo.
+- **Playlist inteira → roadmap automático + estudo por módulo:**
+  > *"Use o `study-planner` para transformar esta playlist do YouTube (`<URL_PLAYLIST>`) em uma matéria com roadmap e tracker de progresso."*  
+  O script mapeia todos os vídeos em ordem (`--metadata-only`), gera `materias/<materia>/roadmap.md` + `progresso/<materia>.md`, e transcreve cada módulo sob demanda conforme você avança.
+- **Videoaulas locais:** coloque o arquivo (`.mp4`, `.mp3`, `.srt`, `.vtt`) em `conteudo/` e peça ao agente para destrinchar o conteúdo.
+
+### 5. Gerar podcast em áudio (`podcast-generator` — MP3 direto ou NotebookLM)
 A skill **`podcast-generator`** suporta dois fluxos complementares salvos dentro da pasta da aula (`aulas/<materia>/<topico>/`):
 
 - **Modo 1 — Áudio `.mp3` automatizado no terminal (`podcast/`):**
@@ -86,7 +99,7 @@ A skill **`podcast-generator`** suporta dois fluxos complementares salvos dentro
   > *"Use o `podcast-generator` para montar o pacote de fontes e prompts do NotebookLM para `<tópico>`."*  
   Organiza notas, roteiro e apostila PDF (opcional) em `notebooklm/` junto com `PROMPT-NOTEBOOKLM.md` (prompts prontos de *Deep Dive*, *Debate/Caça-mitos* e chat guiado para colar no *Audio Overview*).
 
-### 5. Retomar nos dias seguintes
+### 6. Retomar nos dias seguintes
 > *"O que devo estudar hoje?"*  
 O `study-planner` consulta `progresso/dashboard.md` e prioriza revisões espaçadas vencidas, lacunas abertas, labs pendentes e novos tópicos.
 
@@ -104,6 +117,18 @@ npm run check:aula-env
 # Rodar testes internos do player e das ferramentas da aula-interativa
 npm run test:aula-player
 npm run test:aula-tools
+
+# Instalar/atualizar dependências Python (.venv)
+.venv/bin/pip install -r requirements.txt
+
+# Extrair transcrição de um vídeo único do YouTube (salva em conteudo/youtube/<slug>/)
+.venv/bin/python scripts/ingest_youtube.py "https://www.youtube.com/watch?v=<VIDEO_ID>"
+
+# Mapear uma playlist inteira sem baixar transcrições (para gerar roadmap no study-planner)
+.venv/bin/python scripts/ingest_youtube.py "https://www.youtube.com/playlist?list=<PLAYLIST_ID>" --metadata-only
+
+# Extrair transcrições de um intervalo específico de vídeos de uma playlist (ex.: vídeos 1 a 5)
+.venv/bin/python scripts/ingest_youtube.py "https://www.youtube.com/playlist?list=<PLAYLIST_ID>" --range 1-5 --lang pt,pt-BR,en
 
 # Sintetizar um podcast .mp3 manualmente a partir de um roteiro JSON
 .venv/bin/python .agents/skills/podcast-generator/scripts/generate_podcast.py \
