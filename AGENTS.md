@@ -13,8 +13,8 @@ Este repositório é um estúdio pessoal de estudos assistido por IA, adaptável
 | :--- | :--- | :--- |
 | "Me ensine", "faça um quiz", "me teste", "quero dominar X" | `socratic-tutor` | `aula-interativa` (se travar em nível ≤ 2) ou `flashcard-generator` |
 | "Crie uma aula interativa sobre X", "transforme X em aula visual/HTML" | `aula-interativa` | `socratic-tutor` (para testar retenção ativa da aula) |
-| "Pesquise X", "colete fontes/papers/docs sobre X", "estruture notas", "estude este vídeo do YouTube" | `research-assistant` | `aula-interativa` ou `socratic-tutor` |
-| "O que devo estudar hoje?", "monte/atualize meu roadmap", "transforme esta playlist em trilha", "minhas revisões" | `study-planner` | Conforme prioridade (revisão → lacuna → lab → novo tópico) |
+| "Pesquise X", "colete fontes/papers/docs sobre X", "estruture notas", "estude este vídeo do YouTube", "explique o módulo X do repo owner/repo" | `research-assistant` | `aula-interativa` ou `socratic-tutor` |
+| "O que devo estudar hoje?", "monte/atualize meu roadmap", "transforme esta playlist/repositório em trilha", "minhas revisões" | `study-planner` | Conforme prioridade (revisão → lacuna → lab → novo tópico) |
 | "Gere flashcards de X", "crie deck para Anki" | `flashcard-generator` | Revisão espaçada periódica |
 | "Crie um exercício/lab prático de X", "projeto hands-on" | `practical-lab` | `socratic-tutor` (defesa de decisões e edge cases) |
 | "Gere um podcast de X", "monte pacote para o NotebookLM" | `podcast-generator` | `socratic-tutor` (revisão ativa após ouvir) |
@@ -52,7 +52,7 @@ Nunca edite manualmente arquivos dentro de `.agents/skills/socratic-tutor/` ou `
 - Nomes de diretórios e arquivos em `kebab-case` (ex.: `minha-materia`, `topico-exemplo`).
 - Para criar uma nova matéria, crie `materias/<materia>/roadmap.md` (usando o template de `study-planner`) e `progresso/<materia>.md` (a partir de `progresso/template-materia.md`), registrando-a em `progresso/dashboard.md`.
 - Organização dos artefatos:
-  - `conteudo/` → pasta opcional e local para PDFs, livros, videoaulas (`.mp4`/`.mp3`/`.srt`) e transcrições baixadas via `scripts/ingest_youtube.py` em `conteudo/youtube/` (ignorada no Git; consultar diretamente quando relevante ao tópico).
+  - `conteudo/` → pasta opcional e local para PDFs, livros, videoaulas (`.mp4`/`.mp3`/`.srt`), transcrições em `conteudo/youtube/` (`scripts/ingest_youtube.py`) e clones rasos de repositórios em `conteudo/repos/` (`scripts/ingest_repo.py`), ignorada no Git.
   - `materias/<materia>/` → roadmaps, notas de pesquisa e fontes primárias.
   - `aulas/<materia>/<topico>/` → briefs, roteiros, aulas HTML interativas, pacotes `notebooklm/` e `podcast/`.
   - `exercicios/flashcards/<materia>/` → baralhos `.md` e `.tsv` (Anki).

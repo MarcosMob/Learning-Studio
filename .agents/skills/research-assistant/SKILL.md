@@ -2,9 +2,9 @@
 name: research-assistant
 description: >-
   Use esta skill quando o usuário pedir para pesquisar, coletar referências,
-  revisar documentação oficial, papers, livros, vídeos/playlists do YouTube ou
-  videoaulas locais, ou estruturar notas técnicas sobre qualquer tópico de
-  estudo e preparar insumos para uma aula-interativa.
+  revisar documentação oficial, papers, livros, vídeos/playlists do YouTube,
+  repositórios GitHub ou videoaulas locais, ou estruturar notas técnicas sobre
+  qualquer tópico de estudo e preparar insumos para uma aula-interativa.
 ---
 
 # Research Assistant
@@ -16,6 +16,7 @@ Pesquisa estruturada com foco em fontes primárias e preparação de material ba
 - Quando o usuário pedir resumo técnico com fontes verificadas, comparativos ou glossário de pré-requisitos.
 - Para destrinchar capítulos de materiais colocados localmente em `conteudo/` (PDFs, livros, videoaulas `.mp4`/`.mp3` ou legendas `.srt`/`.vtt`).
 - Para transformar **vídeos ou playlists do YouTube** em notas técnicas estruturadas com timestamps e fontes primárias.
+- Para destrinchar módulos ou fluxos de **repositórios GitHub** clonados via `scripts/ingest_repo.py`, citando arquivos e linhas reais do código.
 - Para preencher lacunas conceituais registradas em `progresso/<materia>.md`.
 
 ## Fluxo de execução
@@ -28,6 +29,7 @@ Pesquisa estruturada com foco em fontes primárias e preparação de material ba
      .venv/bin/python scripts/ingest_youtube.py "<URL>" --lang pt,pt-BR,en
      ```
      Para playlists extensas, use `--range 1-5` ou `--limit 5` para processar por blocos, e cite o vídeo com URL e timestamps (`[MM:SS]`) nas notas.
+   - **Se o usuário enviar um repositório GitHub (`owner/repo` ou URL):** execute `python3 scripts/ingest_repo.py "<owner/repo>"` (com `--subdir` / `--focus` para repositórios grandes e `--private` se for privado), leia primeiro `conteudo/repos/<owner>-<repo>/repo-map.md` e depois inspecione apenas os arquivos do módulo/fluxo em estudo, citando caminhos e linhas reais em `notas.md`.
    - **Se o usuário enviar videoaulas/áudios locais em `conteudo/`:** leia diretamente o arquivo de mídia ou a legenda (`.srt`/`.vtt`/`.txt`) quando disponível.
 
 2. **Priorizar fontes primárias**

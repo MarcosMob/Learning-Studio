@@ -30,7 +30,7 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ```
 
-*(Opcional)* Crie uma pasta local `conteudo/` (já listada no `.gitignore`) para colocar seus próprios PDFs, livros, videoaulas (`.mp4`/`.mp3`/`.srt`) ou armazenar automaticamente as transcrições extraídas do YouTube (`conteudo/youtube/`) sem subir arquivos grandes ao Git.
+*(Opcional)* Crie uma pasta local `conteudo/` (já listada no `.gitignore`) para colocar seus próprios PDFs, livros e videoaulas (`.mp4`/`.mp3`/`.srt`), ou armazenar automaticamente transcrições do YouTube (`conteudo/youtube/`) e clones rasos de repositórios (`conteudo/repos/`) sem subir arquivos pesados ao Git.
 
 ---
 
@@ -44,7 +44,8 @@ Learning-Studio/
 ├── requirements.txt            # Dependências Python (.venv): edge-tts, yt-dlp, youtube-transcript-api
 ├── scripts/
 │   ├── sync-upstream-skills.sh # Sincroniza socratic-tutor e aula-interativa
-│   └── ingest_youtube.py       # Extrai metadados e transcrições de vídeos e playlists do YouTube
+│   ├── ingest_youtube.py       # Extrai metadados e transcrições de vídeos e playlists do YouTube
+│   └── ingest_repo.py          # Faz clone raso (--depth 1 / sparse) de repos GitHub e gera repo-map.md
 ├── .agents/skills/             # Fonte única de verdade das 7 skills
 │   ├── socratic-tutor/         # [Upstream] janestreet/agent_skills
 │   ├── aula-interativa/        # [Upstream] gabrielgreco1/skills
@@ -89,7 +90,16 @@ Além de PDFs e livros colocados em `conteudo/`, o estúdio suporta **vídeos ú
   O script mapeia todos os vídeos em ordem (`--metadata-only`), gera `materias/<materia>/roadmap.md` + `progresso/<materia>.md`, e transcreve cada módulo sob demanda conforme você avança.
 - **Videoaulas locais:** coloque o arquivo (`.mp4`, `.mp3`, `.srt`, `.vtt`) em `conteudo/` e peça ao agente para destrinchar o conteúdo.
 
-### 5. Gerar podcast em áudio (`podcast-generator` — MP3 direto ou NotebookLM)
+### 5. Estudar a partir de repositórios GitHub (arquitetura e código real)
+Você também pode informar `owner/repo` ou uma URL do GitHub para aprender como um projeto real funciona por dentro:
+
+- **Clone raso + mapa de módulos (`scripts/ingest_repo.py`):** faz `git clone --depth 1` (sem histórico pesado) em `conteudo/repos/<owner>-<repo>/repo/` e gera `repo-map.md` (linguagens, módulos de topo, pontos de entrada, árvore resumida e prévia do README).
+- **Repositórios grandes → roadmap dedicado por módulo/fluxo:** em projetos extensos, o ideal é estudar um recorte específico (ex.: *"como funciona o sistema de autenticação"* ou *"como o roteamento funciona"*), em vez de ler tudo de uma vez. Use `--subdir` (sparse-checkout) e `--focus` junto ao `study-planner`:
+  > *"Use `scripts/ingest_repo.py` em `fastapi/fastapi` com foco em `routing`, leia `repo-map.md` e monte um roadmap dedicado no `study-planner` para eu dominar o roteamento passo a passo."*
+- **Repositórios privados:** passe `--private` para autenticar usando `gh_token` do `.env` (sem gravar o token no Git).
+- **Ciclo completo sobre código real:** a partir do roadmap, o `research-assistant` gera notas citando arquivos e linhas reais, seguido de `aula-interativa`, `socratic-tutor` e `flashcard-generator`.
+
+### 6. Gerar podcast em áudio (`podcast-generator` — MP3 direto ou NotebookLM)
 A skill **`podcast-generator`** suporta dois fluxos complementares salvos dentro da pasta da aula (`aulas/<materia>/<topico>/`):
 
 - **Modo 1 — Áudio `.mp3` automatizado no terminal (`podcast/`):**
@@ -99,7 +109,7 @@ A skill **`podcast-generator`** suporta dois fluxos complementares salvos dentro
   > *"Use o `podcast-generator` para montar o pacote de fontes e prompts do NotebookLM para `<tópico>`."*  
   Organiza notas, roteiro e apostila PDF (opcional) em `notebooklm/` junto com `PROMPT-NOTEBOOKLM.md` (prompts prontos de *Deep Dive*, *Debate/Caça-mitos* e chat guiado para colar no *Audio Overview*).
 
-### 6. Retomar nos dias seguintes
+### 7. Retomar nos dias seguintes
 > *"O que devo estudar hoje?"*  
 O `study-planner` consulta `progresso/dashboard.md` e prioriza revisões espaçadas vencidas, lacunas abertas, labs pendentes e novos tópicos.
 
@@ -129,6 +139,15 @@ npm run test:aula-tools
 
 # Extrair transcrições de um intervalo específico de vídeos de uma playlist (ex.: vídeos 1 a 5)
 .venv/bin/python scripts/ingest_youtube.py "https://www.youtube.com/playlist?list=<PLAYLIST_ID>" --range 1-5 --lang pt,pt-BR,en
+
+# Clonar de forma rasa um repositório GitHub e gerar repo-map.md em conteudo/repos/<owner>-<repo>/
+python3 scripts/ingest_repo.py "pallets/flask"
+
+# Para repositórios grandes: baixar apenas um subdiretório (sparse-checkout) com foco em um fluxo
+python3 scripts/ingest_repo.py "fastapi/fastapi" --subdir fastapi --focus routing
+
+# Clonar repositório privado usando gh_token do .env (sem salvar credenciais no Git)
+python3 scripts/ingest_repo.py "meu-usuario/meu-repo-privado" --private
 
 # Sintetizar um podcast .mp3 manualmente a partir de um roteiro JSON
 .venv/bin/python .agents/skills/podcast-generator/scripts/generate_podcast.py \
